@@ -1517,38 +1517,6 @@
         margin-top: 2px;
         font-size: 10px;
       }
-      #look-aim {
-        display: none;
-        position: fixed;
-        z-index: 7;
-        left: 50%;
-        top: 50%;
-        width: 18px;
-        height: 18px;
-        transform: translate(-50%, -50%);
-        border: 1px solid rgba(255, 245, 220, 0.72);
-        border-radius: 50%;
-        pointer-events: none;
-        box-shadow: 0 0 8px rgba(0, 0, 0, 0.35);
-      }
-      #look-aim::before,
-      #look-aim::after {
-        content: "";
-        position: absolute;
-        background: rgba(255, 245, 220, 0.85);
-      }
-      #look-aim::before {
-        width: 28px;
-        height: 1px;
-        left: -6px;
-        top: 8px;
-      }
-      #look-aim::after {
-        height: 28px;
-        width: 1px;
-        top: -6px;
-        left: 8px;
-      }
       #sip-hint {
         position: fixed;
         z-index: 9;
@@ -2309,6 +2277,217 @@
         }
         .mix-controls {
           gap: 15px;
+        }
+      }
+      @media (orientation: landscape) and (max-height: 560px) {
+        .scene.pl {
+          overflow-y: auto;
+          overscroll-behavior: contain;
+        }
+        .mix-page {
+          min-height: 100%;
+          padding: calc(env(safe-area-inset-top, 0px) + 52px) 10px 10px;
+          align-items: flex-start;
+        }
+        .mix-shell {
+          width: 100%;
+          max-width: 100%;
+        }
+        .mix-header {
+          max-width: 100%;
+          margin-bottom: 3px;
+          align-items: center;
+        }
+        .mix-eyebrow {
+          margin-bottom: 2px;
+          font-size: 8px;
+        }
+        .mix-heading {
+          font-size: clamp(17px, 3.2vw, 23px);
+        }
+        .mix-subheading {
+          margin-top: 3px;
+          font-size: 10px;
+        }
+        .mix-grid {
+          grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+          gap: 10px;
+          align-items: stretch;
+        }
+        .mix-player-card {
+          padding: 9px 12px 8px;
+          border-radius: 18px;
+        }
+        .mix-turntable {
+          width: min(100%, clamp(100px, 25vh, 140px));
+          aspect-ratio: 1;
+          margin-bottom: 1px;
+        }
+        .mix-vinyl {
+          width: 76%;
+        }
+        .mix-tonearm {
+          width: clamp(66px, 18vh, 94px);
+          height: auto;
+          top: 0;
+          right: 0;
+        }
+        .mix-label-number {
+          font-size: 7px;
+        }
+        .mix-label-title {
+          font-size: clamp(8px, 1.7vh, 10px);
+        }
+        .mix-track-counter {
+          padding: 3px 8px;
+          margin-bottom: 4px;
+          font-size: 8px;
+        }
+        .mix-track-title {
+          font-size: clamp(15px, 2.8vh, 20px);
+        }
+        .mix-track-artist {
+          margin-top: 2px;
+          font-size: 10px;
+        }
+        .mix-progress-wrap {
+          margin-top: 6px;
+        }
+        .mix-progress {
+          height: 5px;
+        }
+        .mix-time-row {
+          margin-top: 4px;
+          font-size: 8px;
+        }
+        .mix-controls {
+          gap: 12px;
+          margin-top: 4px;
+        }
+        .mix-control {
+          width: 34px;
+          height: 34px;
+        }
+        .mix-control.main {
+          width: 42px;
+          height: 42px;
+        }
+        .mix-control svg {
+          width: 16px;
+          height: 16px;
+        }
+        .mix-control.main svg {
+          width: 19px;
+          height: 19px;
+        }
+        .mix-playback-status {
+          min-height: 10px;
+          margin-top: 2px;
+          font-size: 8px;
+        }
+        .mix-note-card {
+          min-height: 0;
+          padding: 17px 15px 12px;
+          border-radius: 18px;
+        }
+        .mix-note-top {
+          margin: 0 0 8px;
+        }
+        .mix-note-kicker,
+        .mix-note-count {
+          font-size: 8px;
+        }
+        .mix-note-text {
+          min-height: 0;
+          font-size: clamp(14px, 2.8vh, 18px);
+          line-height: 1.38;
+        }
+        .mix-note-footer {
+          margin-top: 8px;
+          padding-top: 8px;
+        }
+        .mix-note-signoff,
+        .mix-list-link {
+          font-size: 9px;
+        }
+        .mix-footer-caption {
+          margin-top: 5px;
+          font-size: 8px;
+        }
+        .mix-drawer-sheet {
+          max-height: 92%;
+        }
+      }
+      @media (orientation: landscape) and (max-height: 560px) {
+        #dlg {
+          left: 8px;
+          right: 8px;
+          bottom: calc(env(safe-area-inset-bottom, 0px) + 7px);
+          max-height: 35dvh;
+          overflow-y: auto;
+          padding: 8px 12px;
+          font-size: 14px;
+          line-height: 1.32;
+        }
+        #dlg b {
+          font-size: 11px;
+          margin-bottom: 2px;
+        }
+        #tp {
+          width: min(330px, 44vw);
+          padding: 7px 10px 8px;
+        }
+        #tp .tpt b {
+          font-size: 15px;
+        }
+        #tp .tpt span {
+          font-size: 11px;
+        }
+        #tp .tpk {
+          width: 36px;
+          height: 36px;
+        }
+        #tp .tpp {
+          margin: 5px 0 3px;
+        }
+        #tp .tpc {
+          font-size: 9px;
+        }
+        #look-tip {
+          top: 7px;
+          width: min(60vw, 420px);
+          padding: 6px 9px;
+          font-size: 10px;
+        }
+        #look-tip b {
+          margin-bottom: 1px;
+          font-size: 9px;
+        }
+        #look-tip small {
+          margin-top: 1px;
+          font-size: 9px;
+        }
+        .tcard {
+          bottom: 2%;
+          max-height: 95%;
+          overflow-y: auto;
+          padding: 12px 15px;
+          gap: 7px;
+        }
+        .tcard h1 {
+          font-size: clamp(22px, 6vh, 34px);
+        }
+        .tcard .sub {
+          font-size: 9px;
+        }
+      }
+      @media (max-width: 700px) and (orientation: landscape) {
+        #tp {
+          width: min(270px, 40vw);
+        }
+        #tp .tpb .pill {
+          min-width: 34px;
+          min-height: 34px;
         }
       }
       @media (prefers-reduced-motion: reduce) {
@@ -3250,10 +3429,10 @@
       ];
       const N = [
         "To start things off… can you feel the Christmas spirit yet? Because I sure can.",
-        "Santa baby, slip Marielle under the tree for me. Been an awful good girl.",
+        "Santa baby, slip Marielle under the tree for me. She's been a pretty good girl.",
         "This girl got me hooked, mostly because you're a mystery. A girl who loves her own company, and somehow makes you want to earn a seat in it.",
         "Seriously, making me lose my cool. I don't even recognize myself being this sweet and corny, definitely not the version most people see. You match my energy so well it makes me wonder if you're the exact same, quiet and composed out there, something else entirely in here.",
-        "A little local yearning. It's catchy I swear. Pretty sure we've said these words to each other before, joke or not, ako nalang ka bi. 'Halata.'",
+        "A little local yearning. It's catchy I swear. Pretty sure we've said these words to each other before, joke or not, ako nalang ka bi. Halata.",
         "I didn’t expect you to let me past the surface so easily, yet little by little you did. Honestly, I don’t think you realize how much those small conversations actually stuck with me.",
         "You know I tend to overthink too, but I don’t mind letting my guard down around you just so you could feel safe doing the same.",
         "Funny how one person can make you forget how to stay calm. So corny but you've become my favorite notification.",
@@ -3397,6 +3576,7 @@
         au.pause();
         au.muted = !mus;
         au.dataset.track = String(index);
+        au.dataset.path = path;
         au.src = path;
         au.load();
         if (autoplay) {
@@ -3418,7 +3598,7 @@
           au.muted = !mus;
           if (
             au.dataset.track !== String(S.track) ||
-            au.src !== new URL(trackAudioPath(S.track), document.baseURI).href
+            au.dataset.path !== trackAudioPath(S.track)
           ) {
             loadTrackAudio(S.track, true);
           } else {
@@ -3596,6 +3776,8 @@
           `<div id="fin"><div class="card"><div style="font-size:34px">🎄</div><div>Merry Christmas, ${S.name}.</div><div>Thank you for being part of my year. This whole little world was made with you in mind.</div><div class="hand" style="font-size:28px">— Ash</div><button class="btn" data-h="rep">Play it again</button></div></div>`,
         );
         $("#fin").style.display = "none";
+        // Keep the playlist unobstructed on phones. The small + tab can restore the HUD.
+        window.__setHudMinimized && window.__setHudMinimized(true);
         buildMixTracklist();
         updatePlayerTrack(false);
         pos = 0;
@@ -3728,6 +3910,9 @@
             lookPitch: 0,
             lookYawTarget: 0,
             lookPitchTarget: 0,
+            followAsh: 0,
+            followAshAnchor: null,
+            storyAim: null,
             carriedStar: null,
           },
           tw = (d, f, dn) => G.tw.push({ t: 0, d, f, dn });
@@ -4728,6 +4913,19 @@
               rex: -0.3,
               hdx: -0.5,
             },
+            offer: {
+              lhx: -1.45,
+              rhx: -1.45,
+              lkx: 1.5,
+              rkx: 1.5,
+              lsx: -1.2,
+              rsx: -1.2,
+              lsz: -0.16,
+              rsz: 0.16,
+              lex: -0.65,
+              rex: -0.65,
+              hy: -0.38,
+            },
           };
           const EX = {
               smile: { m: 0, sm: 1, br: 0, sq: 0 },
@@ -4754,6 +4952,7 @@
             mode: "stand",
             w: 0,
             ph: 0,
+            speed: 0,
             to: null,
             gift: 0,
             mug: 0,
@@ -4780,9 +4979,55 @@
             }, 550);
           };
           a.take = () => {
-            a.gift = 1;
-            a.mode = "carry";
-            a.to = [1.9, -1.95, 1.6, 0];
+            // Walk from the couch to the red present beneath the tree.
+            // Stop beside it so Ash can turn toward it and bend down naturally.
+            const giftX = 0.45,
+              giftZ = -1.45,
+              pickupX = 0.88,
+              pickupZ = -1.78;
+            a.gift = 0;
+            a.mode = "stand";
+            a.speed = 0;
+            a.faceOff = 0;
+            a.to = [
+              pickupX,
+              pickupZ,
+              1.25,
+              () => {
+                // Face the actual gift before bending to pick it up.
+                const playerYaw = Math.atan2(
+                    G.cp.x - g.position.x,
+                    G.cp.z - g.position.z,
+                  ),
+                  giftYaw = Math.atan2(
+                    giftX - g.position.x,
+                    giftZ - g.position.z,
+                  );
+                a.faceOff = giftYaw - playerYaw;
+                a.mode = "bend";
+                a.ex("smile");
+
+                setTimeout(() => {
+                  if (!G.on || G.ash !== a) return;
+                  // The gift is now in Ash's hands. She returns directly to the couch.
+                  a.gift = 1;
+                  a.mode = "carry";
+                  a.faceOff = 0;
+                  a.to = [
+                    1.55,
+                    -2.4,
+                    1.3,
+                    () => {
+                      // Sit down and offer the same red gift to the player.
+                      a.mode = "offer";
+                      a.faceOff = 0;
+                      a.ex("smile");
+                      G.storyAim = "ash";
+                    },
+                  ];
+                }, 720);
+              },
+            ];
           };
           a.up = (t, dt) => {
             const k = 1 - Math.exp(-dt * 8),
@@ -4797,18 +5042,27 @@
             if (a.to) {
               const dx = a.to[0] - p.x,
                 dz = a.to[1] - p.z,
-                d = Math.hypot(dx, dz);
-              if (d > 0.05) {
-                const s = Math.min(a.to[2] * dt, d);
-                p.x += (dx / d) * s;
-                p.z += (dz / d) * s;
+                d = Math.hypot(dx, dz),
+                maxSpeed = a.to[2] || 1.35;
+              if (d > 0.025) {
+                const brakeSpeed = Math.sqrt(2 * 3.2 * Math.max(d - 0.025, 0));
+                const desiredSpeed = Math.min(maxSpeed, brakeSpeed || maxSpeed);
+                a.speed += (desiredSpeed - a.speed) * (1 - Math.exp(-dt * 7));
+                const step = Math.min(a.speed * dt, d);
+                p.x += (dx / d) * step;
+                p.z += (dz / d) * step;
                 ry = Math.atan2(dx, dz);
-                mv = 1;
+                mv = cl(a.speed / maxSpeed);
               } else {
+                p.x = a.to[0];
+                p.z = a.to[1];
+                a.speed = 0;
                 const f = a.to[3];
                 a.to = null;
                 f && f();
               }
+            } else {
+              a.speed += (0 - a.speed) * (1 - Math.exp(-dt * 8));
             }
             a.w += (mv - a.w) * k;
             a.ph += dt * 7.5 * a.w;
@@ -4835,6 +5089,11 @@
             ar[1].el.rotation.x = q.rex;
             ar[1].el.rotation.z =
               a.mode == "wave" ? 0.3 + Math.sin(t * 9) * 0.45 : 0;
+            // The mug follows Ash's hand position, but counter-rotates against
+            // the forearm so its cup stays upright during the sipping scene.
+            mug.quaternion.copy(
+              ar[1].el.getWorldQuaternion(new TH.Quaternion()).invert(),
+            );
             to.rotation.x = q.tox;
             to.rotation.z =
               Math.sin(t * 0.9) * 0.01 +
@@ -4853,7 +5112,12 @@
               Math.min(1, dt * 3);
             hd.rotation.x = q.hdx + Math.sin(t * 1.1) * 0.015;
             bxs.visible = a.mode == "carry" && !a.gift;
-            gf.visible = a.mode == "carry" && !!a.gift;
+            gf.visible = (a.mode == "carry" || a.mode == "offer") && !!a.gift;
+            // Move the gift forward smoothly when Ash offers it to the player.
+            const offerZ = a.mode == "offer" ? 0.5 : 0.3;
+            gf.position.y +=
+              ((a.mode == "offer" ? 0.25 : 0.3) - gf.position.y) * k;
+            gf.position.z += (offerZ - gf.position.z) * k;
             mug.visible = !!a.mug;
             for (const j in a.e) a.e[j] += (a.eT[j] - a.e[j]) * k;
             a.nb -= dt;
@@ -5256,6 +5520,9 @@
             lookPitch: 0,
             lookYawTarget: 0,
             lookPitchTarget: 0,
+            followAsh: 0,
+            followAshAnchor: null,
+            storyAim: null,
           });
           G.sc.background = hx(bg);
           rd.setClearColor(hx(bg));
@@ -6093,17 +6360,44 @@
           if (!on) {
             G.gf && G.sc.remove(G.gf);
             G.gf = null;
-            G.ash && G.ash.take();
+            if (G.ash) {
+              // Keep the player's position seated. Only rotate the view toward
+              // Ash as she walks to the present and returns to sit.
+              G.storyAim = "ash";
+              G.focus = 0;
+              G.lookYawTarget = 0;
+              G.lookPitchTarget = 0;
+              G.ash.take();
+            }
             return;
           }
           const g = grp(0.45, 0, -1.45);
-          present(0, 0, 0, 0.4, 0.3, 0.34, "#9e1f2a", "#d9a93a", 0.2, g);
+          const groundGift = present(
+            0,
+            0,
+            0,
+            0.4,
+            0.3,
+            0.34,
+            "#9e1f2a",
+            "#d9a93a",
+            0.2,
+            g,
+          );
+          // Use the exact same red material for the tree gift and the gift Ash carries.
+          if (groundGift.children[0]) groundGift.children[0].material = red;
           PT("#ffd35a", 1.6, 3, 0, 0.5, 0, g);
           const h = glow("#ffe08a", 1.6, 0, 0.25, 0, g, 0.6);
           G.sw.push((t) => {
             h.material.opacity = 0.45 + Math.sin(t * 3) * 0.15;
           });
           G.gf = g;
+          // The glow draws the player's gaze to the gift's actual position.
+          // The camera itself stays planted at the seated viewpoint.
+          G.storyAim = "gift";
+          G.focus = 0;
+          G.lookYawTarget = 0;
+          G.lookPitchTarget = 0;
           g.scale.setScalar(0.01);
           tw(0.8, (k) => g.scale.setScalar(Math.max(0.01, bk(k))));
           burst(V(0.45, 0.3, -1.45), 36);
@@ -7051,7 +7345,7 @@
           g.scale.setScalar(0.75);
           G.giftG = g;
           rb(1.2, 0.06, 0.9, 0.04, FA("#8a352e"), 0, -0.08, 0.1, g);
-          const bxm = MT("#12301f", { map: W3b, roughness: 0.4 }),
+          const bxm = red,
             gm = MET("#d9a93a"),
             body = rb(0.5, 0.28, 0.5, 0.015, bxm, 0, 0.14, 0, g),
             lid = grp(0, 0.28, 0, g);
@@ -7211,21 +7505,38 @@
           }
           const tg = G.tg;
           if (tg) {
-            G.focus +=
-              ((G.talk && G.ash && G.kind == "liv" && G.ash.mode != "sit"
+            // Conversation focus may turn the view toward Ash, but it must
+            // never move the player's camera position to Ash's destination.
+            const focusTarget =
+              !G.storyAim &&
+              G.talk &&
+              G.ash &&
+              G.kind == "liv" &&
+              G.ash.mode != "sit"
                 ? 1
-                : 0) -
-                G.focus) *
-              (1 - Math.exp(-dt * 2.2));
+                : 0;
+            G.focus += (focusTarget - G.focus) * (1 - Math.exp(-dt * 2.2));
             const f = G.focus,
               P = tg.p.clone(),
               Lk = tg.l.clone();
-            if (f > 0.01) {
-              const ap = G.ash.g.position;
-              P.lerp(V(ap.x + 0.4, 1.5, ap.z + 2.1), f * 0.85);
-              Lk.lerp(V(ap.x, 1.3, ap.z), f);
+
+            if (G.storyAim === "gift" && G.gf) {
+              const giftPoint = G.gf.localToWorld(V(0, 0.48, 0));
+              Lk.copy(giftPoint);
+            } else if (G.storyAim === "ash" && G.ash) {
+              const headHeight = G.ash.mode === "sit" ? 1.45 : 1.72;
+              const ashHead = G.ash.g.localToWorld(V(0, headHeight, 0));
+              Lk.copy(ashHead);
+            } else if (f > 0.01 && G.ash) {
+              const headHeight = G.ash.mode === "sit" ? 1.45 : 1.72;
+              const ashHead = G.ash.g.localToWorld(V(0, headHeight, 0));
+              Lk.lerp(ashHead, f);
             }
-            const k = 1 - Math.exp(-dt * tg.k);
+
+            // Only orientation changes during the gift reveal and handover.
+            // P remains the original seated camera position throughout.
+            const cameraRate = G.storyAim ? Math.max(tg.k, 3.2) : tg.k;
+            const k = 1 - Math.exp(-dt * cameraRate);
             G.cp.lerp(P, k);
             G.cl.lerp(Lk, k);
             G.fv += (tg.f - f * 9 - G.fv) * k;
@@ -7237,7 +7548,7 @@
             const lookEase = 1 - Math.exp(-dt * 10);
             G.lookYaw += (G.lookYawTarget - G.lookYaw) * lookEase;
             G.lookPitch += (G.lookPitchTarget - G.lookPitch) * lookEase;
-            const direction = Lk.clone().sub(P);
+            const direction = G.cl.clone().sub(G.cp);
             const distance = direction.length();
             const spherical = new TH.Spherical().setFromVector3(direction);
             spherical.theta += G.lookYaw;
@@ -7245,7 +7556,7 @@
             const target = new TH.Vector3()
               .setFromSpherical(spherical)
               .multiplyScalar(distance)
-              .add(P);
+              .add(G.cp);
             cam.lookAt(
               target.x + Math.sin(t * 0.5) * 0.03,
               target.y + Math.cos(t * 0.6) * 0.02,
@@ -7348,8 +7659,28 @@
           tick(dt);
           draw();
         })(last);
-        const rsz = () => rd.setSize(innerWidth, innerHeight, false);
-        addEventListener("resize", rsz);
+        const rsz = () => {
+          const w = Math.max(
+            1,
+            Math.round(window.visualViewport?.width || innerWidth),
+          );
+          const h = Math.max(
+            1,
+            Math.round(window.visualViewport?.height || innerHeight),
+          );
+          rd.setSize(w, h, false);
+          cam.aspect = w / h;
+          cam.updateProjectionMatrix();
+        };
+        addEventListener("resize", rsz, { passive: true });
+        addEventListener(
+          "orientationchange",
+          () => requestAnimationFrame(rsz),
+          { passive: true },
+        );
+        window.visualViewport?.addEventListener("resize", rsz, {
+          passive: true,
+        });
         rsz();
         /* ---- input: tap hotspots (with feedback), hover cursor, drag to spin the tree ---- */
         const rc = new TH.Raycaster(),
@@ -7359,12 +7690,8 @@
         const lookUI = document.createElement("div");
         lookUI.id = "look-tip";
         lookUI.innerHTML =
-          "<b>LOOK AROUND</b><span>Click an open area to capture the mouse. Move to look. Press Esc to release.</span><small>On mobile, drag to look around.</small>";
+          "<b>LOOK AROUND</b><span>Hold the right mouse button and drag to look around. Release to stop. Left-click objects to interact.</span><small>On mobile, swipe or drag anywhere in the scene to look around. Tap objects to interact.</small>";
         document.body.appendChild(lookUI);
-        const aimUI = document.createElement("div");
-        aimUI.id = "look-aim";
-        aimUI.setAttribute("aria-hidden", "true");
-        document.body.appendChild(aimUI);
         function applyLook(dx, dy, pointerType = "mouse") {
           if (!G.lookActive) return;
           const sensitivity = pointerType === "touch" ? 0.006 : 0.0035;
@@ -7391,19 +7718,6 @@
           while (o && !o.userData.h) o = o.parent;
           return o && o.userData.h;
         }
-        function pickCenter() {
-          mvp.set(0, 0);
-          rc.setFromCamera(mvp, cam);
-          const hs = [];
-          G.sc.traverse((o) => {
-            if (o.userData && o.userData.h) hs.push(o);
-          });
-          const hit = rc.intersectObjects(hs, true)[0];
-          if (!hit) return null;
-          let o = hit.object;
-          while (o && !o.userData.h) o = o.parent;
-          return o && o.userData.h;
-        }
         function ripple(x, y, ok) {
           const r = document.createElement("i");
           r.className = "rip" + (ok ? " ok" : "");
@@ -7412,48 +7726,63 @@
           document.body.appendChild(r);
           setTimeout(() => r.remove(), 700);
         }
+        cv.addEventListener("contextmenu", (e) => {
+          if (G.lookActive) e.preventDefault();
+        });
         cv.addEventListener("pointerdown", (e) => {
           if (!G.on) return;
-          if (
-            G.lookActive &&
-            e.pointerType === "mouse" &&
-            e.button === 0 &&
-            !document.pointerLockElement
-          ) {
-            const overHotspot = !!pick(e);
-            if (!overHotspot && cv.requestPointerLock) {
+          const pointerType = e.pointerType || "mouse";
+          if (pointerType === "mouse" && G.lookActive) {
+            if (e.button !== 2 && e.button !== 0) return;
+            if (e.button === 2) {
+              e.preventDefault();
+              dn = {
+                x: e.clientX,
+                y: e.clientY,
+                m: 0,
+                pointerType,
+                button: e.button,
+                look: true,
+              };
+              cv.style.cursor = "grabbing";
               try {
-                const maybePromise = cv.requestPointerLock();
-                if (maybePromise && maybePromise.catch)
-                  maybePromise.catch(() => {});
+                cv.setPointerCapture(e.pointerId);
               } catch (_) {}
-              dn = null;
               return;
             }
+          } else if (pointerType === "mouse" && e.button !== 0) {
+            return;
           }
           dn = {
             x: e.clientX,
             y: e.clientY,
             m: 0,
-            pointerType: e.pointerType || "mouse",
+            pointerType,
+            button: e.button,
+            look: pointerType === "touch" && !!G.lookActive,
           };
           G.drag = G.kind == "tree";
-          if (e.pointerType === "touch" && G.lookActive) e.preventDefault();
+          if (pointerType === "touch" && G.lookActive) e.preventDefault();
+          try {
+            cv.setPointerCapture(e.pointerId);
+          } catch (_) {}
         });
         addEventListener("pointermove", (e) => {
           if (!G.on) return;
-          if (G.lookActive && document.pointerLockElement === cv) {
-            applyLook(e.movementX || 0, e.movementY || 0, "mouse");
-            return;
-          }
           if (dn) {
             const dx = e.clientX - dn.x,
               dy = e.clientY - dn.y;
             dn.m += Math.abs(dx) + Math.abs(dy);
             dn.x = e.clientX;
             dn.y = e.clientY;
+            if (dn.look && G.lookActive) {
+              // Touch taps still activate hotspots. A real swipe moves the camera.
+              if (dn.pointerType === "mouse" || dn.m > 8) {
+                applyLook(dx, dy, dn.pointerType);
+              }
+              return;
+            }
             if (G.kind == "tree" && G.tree) G.tree.g.rotation.y += dx * 0.012;
-            else if (G.lookActive) applyLook(dx, dy, dn.pointerType);
             return;
           }
           if (
@@ -7471,16 +7800,15 @@
           const d = dn;
           dn = null;
           G.drag = 0;
-          const locked = G.lookActive && document.pointerLockElement === cv;
-          if (!d || d.m > 8 || !G.on || (!locked && e.target !== cv)) return;
-          const h = busy ? null : locked ? pickCenter() : pick(e),
+          cv.style.cursor = G.lookActive ? "grab" : "default";
+          if (!d || !G.on || d.button === 2 || d.m > 8) return;
+          // A touch gesture is a camera swipe once it has moved, not a hotspot tap.
+          if (d.pointerType === "touch" && d.look && d.m > 8) return;
+          if (e.target !== cv) return;
+          const h = busy ? null : pick(e),
             ok = !!(h && HS[h]);
           if (!busy && G.kind != "tree") {
-            ripple(
-              locked ? innerWidth / 2 : e.clientX,
-              locked ? innerHeight / 2 : e.clientY,
-              ok,
-            );
+            ripple(e.clientX, e.clientY, ok);
             snd(
               ok ? 700 : 240,
               ok ? 0.1 : 0.04,
@@ -7493,21 +7821,7 @@
         addEventListener("pointercancel", () => {
           dn = null;
           G.drag = 0;
-        });
-        document.addEventListener("pointerlockchange", () => {
-          const locked = document.pointerLockElement === cv;
-          if (G.lookActive) {
-            lookUI.classList.toggle("locked", locked);
-            lookUI.querySelector("span").textContent = locked
-              ? "Aim at an item with the centre reticle, then click. Press Esc to release."
-              : "Click an open area to capture the mouse. Move to look. Press Esc to release.";
-          }
-        });
-        document.addEventListener("pointerlockerror", () => {
-          if (G.lookActive) {
-            lookUI.querySelector("span").textContent =
-              "Drag the scene to look around. Click an item to interact.";
-          }
+          cv.style.cursor = G.lookActive ? "grab" : "default";
         });
         A.addEventListener("click", (e) => {
           if (e.target.closest("#mug")) mugTap();
@@ -7564,10 +7878,10 @@
         /* ---- overrides ---- */
         const _go = go;
         go = function (s) {
-          if (document.pointerLockElement === cv) document.exitPointerLock();
           G.lookActive = 0;
+          dn = null;
+          cv.style.cursor = "default";
           lookUI.style.display = "none";
-          aimUI.style.display = "none";
           hideSipHint();
           if (s !== "player" && vinylRAF) {
             cancelAnimationFrame(vinylRAF);
@@ -7590,8 +7904,6 @@
         const _nx = nx;
         nx = function () {
           _nx();
-          // Release pointer lock before dialogue controls need normal clicks.
-          if (document.pointerLockElement === cv) document.exitPointerLock();
           const b = $("#dlg b");
           G.talk = !!(
             b &&
@@ -7655,7 +7967,7 @@
           G.lookActive = 1;
           G.lookYaw = G.lookPitch = G.lookYawTarget = G.lookPitchTarget = 0;
           lookUI.style.display = "block";
-          aimUI.style.display = "block";
+          cv.style.cursor = "grab";
           const h = (t) => () => say([["me", t]]);
           Object.assign(HS, {
             cush: h("Just a throw pillow and a bit of lint."),
@@ -8021,6 +8333,8 @@
           e.stopPropagation();
           setHudMinimized(!P.classList.contains("is-minimized"));
         });
+        // Allow scene transitions to collapse the HUD without losing its restore control.
+        window.__setHudMinimized = setHudMinimized;
         $("#b1").setAttribute("aria-label", "Sound effects");
         $("#b2").setAttribute("aria-label", "Music");
         $("#b3").setAttribute("aria-label", "Restart");
