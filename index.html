@@ -2632,9 +2632,32 @@
       $("#b3").onclick = () => ($("#cf").style.display = "grid");
       $("#cn").onclick = () => ($("#cf").style.display = "none");
       $("#cy").onclick = () => {
+        // Completely stop and unload music
+        playing = 0;
+        au.pause();
+
+        try {
+          au.currentTime = 0;
+        } catch (e) {}
+
+        au.removeAttribute("src");
+        au.load();
+
+        // Stop vinyl animation
+        if (vinylRAF) {
+          cancelAnimationFrame(vinylRAF);
+          vinylRAF = 0;
+        }
+
+        vinylSpeed = 0;
+        vinylAngle = 0;
+        pos = 0;
+
+        // Reset saved game
         try {
           localStorage.removeItem("xmas");
         } catch (e) {}
+
         S = {
           name: "",
           step: "title",
@@ -2643,10 +2666,12 @@
           track: 0,
           starPlaced: false,
         };
+
         $("#cf").style.display = "none";
         $("#dlg").style.display = "none";
         busy = 0;
         q = [];
+
         go("title");
       };
       /* dialogue */
@@ -2892,6 +2917,15 @@
       let carT, pt;
       function go(s) {
         hideSipHint();
+
+        if (S.step === "player" && s !== "player") {
+          setPlaying(false);
+          try {
+            au.currentTime = 0;
+          } catch (e) {}
+          pos = 0;
+        }
+
         S.step = s;
         save();
         hud();
@@ -3445,17 +3479,17 @@
       // Put your MP3 files in a folder named "audio" beside this HTML file.
       // Keep these filenames, or edit the paths to match your own files.
       const AUDIO = [
-        "audio/01-christmas-calling.mp3",
+        "audio/01-december-back-2-june.mp3",
         "audio/02-santa-baby.mp3",
-        "audio/03-misteryoso.mp3",
-        "audio/04-lover-girl.mp3",
-        "audio/05-ako-na-lang-ka-bi.mp3",
-        "audio/06-glue-song.mp3",
-        "audio/07-the-shade.mp3",
-        "audio/08-tibok.mp3",
-        "audio/09-ikaw-lang.mp3",
+        "audio/03-babydoll.mp3",
+        "audio/04-misteryoso.mp3",
+        "audio/05-bahala-na.mp3",
+        "audio/06-tibok.mp3",
+        "audio/07-ako-na-lang-ka-bi.mp3",
+        "audio/08-ikaw-lang.mp3",
+        "audio/09-best-part.mp3",
         "audio/10-aphrodite.mp3",
-        "audio/11-best-part.mp3",
+        "audio/11-get-you.mp3",
         "audio/12-have-yourself-a-merry-little-christmas.mp3",
       ];
       const au = new Audio();
