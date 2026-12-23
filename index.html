@@ -2602,9 +2602,7 @@
         hideSipHint();
         if (!$("#mug") || S.tasks >= 9) return;
         const hint = document.createElement("div");
-        hint.id = "sip-hint";
-        hint.innerHTML =
-          '<span class="sip-desktop">CLICK TO TAKE A SIP</span><span class="sip-mobile">TAP TO TAKE A SIP</span><b aria-hidden="true">☕</b>';
+
         A.firstChild.appendChild(hint);
       }
       function hideSipHint() {
@@ -3099,12 +3097,12 @@
         }, 4000);
       };
       const L = [
-          ["warm", "Warm white", "🟡"],
+          ["warm", "Warm white", "⚪"],
           ["multi", "Multicolor", "🌈"],
           ["red", "Red", "🔴"],
           ["green", "Green", "🟢"],
           ["blue", "Blue", "🔵"],
-          ["gold", "Gold", "🟠"],
+          ["gold", "Gold", "🟡"],
           ["pink", "Pink", "🌸"],
         ],
         RB = [
