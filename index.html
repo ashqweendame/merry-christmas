@@ -3602,6 +3602,7 @@
         }
         updatePlayerProgress();
         syncPlayerControls();
+        syncMediaSession();
       }
       function loadTrackAudio(index, autoplay) {
         const path = trackAudioPath(index);
@@ -3641,6 +3642,7 @@
                 if (S.track !== selectedIndex) return;
                 playing = 0;
                 syncPlayerControls();
+                syncMediaSession();
                 setPlayerStatus(
                   `Audio unavailable. Check ${trackAudioPath(S.track)}`,
                 );
@@ -3684,6 +3686,45 @@
       function nextTrack() {
         if (S.track < TR.length - 1) selectTrack(S.track + 1, playing);
         else finishPlaylist();
+      }
+      // Lock screen and background media controls
+      function syncMediaSession() {
+        if (!("mediaSession" in navigator)) return;
+
+        try {
+          if ("MediaMetadata" in window) {
+            navigator.mediaSession.metadata = new MediaMetadata({
+              title: TR[S.track][0],
+              artist: TR[S.track][1],
+              album: "A Christmas Playlist for Marielle",
+            });
+          }
+
+          navigator.mediaSession.playbackState = playing ? "playing" : "paused";
+        } catch (error) {
+          console.warn("Media Session unavailable:", error);
+        }
+      }
+
+      function setupMediaSession() {
+        if (!("mediaSession" in navigator)) return;
+
+        const actions = {
+          play: () => setPlaying(true),
+          pause: () => setPlaying(false),
+
+          previoustrack: () => selectTrack(Math.max(0, S.track - 1), true),
+
+          nexttrack: () => nextTrack(),
+        };
+
+        Object.entries(actions).forEach(([action, handler]) => {
+          try {
+            navigator.mediaSession.setActionHandler(action, handler);
+          } catch (error) {}
+        });
+
+        syncMediaSession();
       }
       function buildMixTracklist() {
         const list = $("#tracklist-items");
@@ -3874,6 +3915,7 @@
           });
         }
         loadTrackAudio(S.track, false);
+        setupMediaSession();
         if (!AUDIO[S.track])
           setPlayerStatus(
             "Add an MP3 file to the audio folder to hear this track",
